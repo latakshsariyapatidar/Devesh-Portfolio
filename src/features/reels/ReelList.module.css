@@ -1,0 +1,66 @@
+.list {
+  display: grid;
+}
+
+.title {
+  padding-block: 0.3rem;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-stretch: 60%;
+  font-weight: 800;
+  line-height: 1.05;
+  text-align: left;
+  transition:
+    font-stretch 0.45s var(--ease-out),
+    font-size 0.45s var(--ease-out),
+    color 0.2s;
+}
+
+.title:hover {
+  color: var(--ink);
+  font-stretch: 75%;
+}
+
+.list li[data-active] .title {
+  color: var(--ink);
+  font-size: calc(var(--text-lg) * 1.25);
+  font-stretch: 105%;
+}
+
+.details {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-out);
+}
+
+.list li[data-active] .details {
+  grid-template-rows: 1fr;
+}
+
+.details > div {
+  max-width: 36ch;
+  overflow: hidden;
+}
+
+.kind {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.action {
+  margin-block: 1.1rem 1rem;
+}
+
+/* No room for the index on phones: the strip is the navigation. */
+@media (max-aspect-ratio: 1) {
+  .list li:not([data-active]) {
+    display: none;
+  }
+
+  .action {
+    margin-bottom: 0;
+  }
+}

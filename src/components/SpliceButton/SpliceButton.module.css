@@ -1,0 +1,58 @@
+.button {
+  --fill: var(--ink);
+  --text: var(--table);
+  --tail: var(--mask);
+
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 3.25rem;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-stretch: 100%;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.mask {
+  --tail: var(--table);
+  --fill: var(--mask);
+  --text: var(--ink);
+}
+
+.table {
+  --fill: var(--table);
+  --text: var(--ink);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  padding: 0 1.75rem 0 1.25rem;
+  background: var(--fill);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  white-space: nowrap;
+}
+
+.tail {
+  width: 2.25rem;
+  margin-left: calc(var(--slant) * -1 + 3px);
+  background: var(--tail);
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+  transform-origin: left;
+  transition: translate 0.35s var(--ease-out);
+}
+
+.button:hover .tail {
+  translate: 0.6rem 0;
+}
+
+.button:active .tail {
+  translate: -3px 0;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}

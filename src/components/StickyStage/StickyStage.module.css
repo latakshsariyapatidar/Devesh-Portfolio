@@ -1,0 +1,11 @@
+.section {
+  position: relative;
+  height: calc(var(--screens) * 100svh);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}

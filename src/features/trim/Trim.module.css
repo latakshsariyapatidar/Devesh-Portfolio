@@ -1,0 +1,85 @@
+.stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5.5rem var(--gutter) 7rem;
+}
+
+.text {
+  --size: clamp(2.3rem, min(6.6vw, 11.5svh), 8rem);
+
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-size: var(--size);
+  font-stretch: 62%;
+  font-weight: 850;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+
+.text[data-pass='2'] {
+  font-size: calc(var(--size) * 1.2);
+}
+
+.text[data-pass='3'] {
+  font-size: calc(var(--size) * 1.45);
+}
+
+.text[data-pass='4'] {
+  font-size: calc(var(--size) * 1.8);
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+  margin-right: 0.22em;
+}
+
+.word[hidden] {
+  display: none;
+}
+
+/* The editor's grease pencil. Wider than the word so a marked phrase reads as one stroke. */
+.word::after {
+  content: '';
+  position: absolute;
+  top: 48%;
+  left: -0.12em;
+  width: calc(100% + 0.36em);
+  height: 0.13em;
+  background: var(--mask);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.3s var(--ease-cut);
+}
+
+.word[data-marked]::after {
+  scale: 1 1;
+}
+
+.track {
+  position: absolute;
+  inset: auto var(--gutter) clamp(1.5rem, 4.5vh, 2.75rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.clip {
+  flex: 0 0 auto;
+  width: calc((100% - 6rem) * var(--share));
+  min-width: 8.5rem;
+  padding: 0.7rem 1.75rem 0.7rem 1rem;
+  background: var(--ink);
+  color: var(--table);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  transition: width 0.55s var(--ease-out);
+  white-space: nowrap;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

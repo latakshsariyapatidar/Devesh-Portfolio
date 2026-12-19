@@ -1,0 +1,46 @@
+.stage {
+  background: var(--table);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.copy {
+  position: absolute;
+  inset: 0 auto 0 var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1rem, 3vh, 2rem);
+  width: min(36vw, 36rem);
+  pointer-events: none;
+}
+
+.copy button,
+.copy a {
+  pointer-events: auto;
+}
+
+.heading {
+  font-size: var(--display-lg);
+  font-stretch: 60%;
+  font-weight: 900;
+}
+
+@media (max-aspect-ratio: 1) {
+  .copy {
+    inset: auto var(--gutter) 1.5rem;
+    width: auto;
+  }
+
+  .heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

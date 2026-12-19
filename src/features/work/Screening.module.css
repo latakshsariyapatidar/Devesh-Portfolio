@@ -1,0 +1,54 @@
+.stage {
+  background: var(--ink);
+  color: var(--table);
+}
+
+.monitor {
+  position: absolute;
+  inset: 0;
+}
+
+/* Shades the top and bottom so the header and titles stay readable over any footage. */
+.monitor::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgb(14 18 17 / 0.6),
+    transparent 18% 48%,
+    rgb(14 18 17 / 0.82)
+  );
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: auto var(--gutter) clamp(1.5rem, 4vh, 2.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 3.5vh, 2.25rem);
+}
+
+.heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.5rem;
+}
+
+/* Tall screens show the whole picture instead of a slice of it. */
+@media (max-aspect-ratio: 1) {
+  .monitor {
+    inset: 20svh 0 auto;
+    height: 56.25vw;
+  }
+
+  .monitor::after {
+    display: none;
+  }
+
+  .heading {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}

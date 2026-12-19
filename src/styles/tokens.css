@@ -1,0 +1,30 @@
+:root {
+  /* Light table, film base, and the orange mask of colour negative stock. */
+  --table: #e6eceb;
+  --ink: #0e1211;
+  --mask: #ff5a1f;
+  --table-dim: #c3cdcb;
+  --ink-soft: #46504e;
+
+  --font-display: 'Anybody Variable', 'Arial Narrow', sans-serif;
+  --font-text: 'Hanken Grotesk Variable', system-ui, sans-serif;
+
+  --text-sm: 0.9375rem;
+  --text-md: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
+  --text-lg: clamp(1.375rem, 1.1rem + 1.1vw, 2.125rem);
+  --display-md: clamp(2.5rem, 1.4rem + 4.6vw, 5.75rem);
+  --display-lg: clamp(4rem, 1rem + 10.5vw, 12rem);
+
+  --gutter: clamp(1.25rem, 3.2vw, 3.5rem);
+  --section: clamp(6rem, 14vh, 11rem);
+
+  /* The splice: film is joined on a slant, so is everything here. */
+  --slant: 0.9rem;
+
+  --ease-cut: cubic-bezier(0.76, 0, 0.18, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --layer-page: 1;
+  --layer-header: 50;
+  --layer-splice: 100;
+}

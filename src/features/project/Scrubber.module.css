@@ -1,0 +1,39 @@
+.scrubber {
+  --played: 0;
+
+  position: relative;
+  grid-area: auto;
+}
+
+.scrubber[data-format='vertical'] {
+  grid-area: scrubber;
+  max-width: 44rem;
+}
+
+.scrubber img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scrubber input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.scrubber:focus-within {
+  outline: 2px solid var(--table);
+  outline-offset: 4px;
+}
+
+.needle {
+  position: absolute;
+  inset: -0.4rem auto -0.4rem calc(var(--played) * 100%);
+  width: 3px;
+  background: var(--mask);
+  pointer-events: none;
+}

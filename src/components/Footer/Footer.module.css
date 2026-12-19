@@ -1,0 +1,33 @@
+.footer {
+  display: grid;
+  align-content: end;
+  gap: 1.5rem;
+  min-height: 50svh;
+  padding: 3rem var(--gutter) 2rem;
+  overflow: clip;
+  background: #000;
+  color: var(--table);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: var(--display-lg);
+  font-weight: 900;
+  line-height: 0.95;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.links a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  text-decoration-color: var(--mask);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}

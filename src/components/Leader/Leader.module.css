@@ -1,0 +1,44 @@
+.leader {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--layer-splice) + 1);
+  display: grid;
+  place-items: center;
+  background: var(--mask);
+  clip-path: polygon(0% 0%, 125% 0%, 100% 100%, -25% 100%);
+}
+
+.sweep {
+  --sweep: 0deg;
+
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(var(--ink) var(--sweep), transparent 0);
+  opacity: 0.18;
+}
+
+/* Crosshair and field rings. */
+.rings {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 50% 50% / 100% 2px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 50% 50% / 2px 100% no-repeat,
+    radial-gradient(
+      circle at center,
+      transparent 33vmin,
+      var(--ink) 33.1vmin 33.7vmin,
+      transparent 33.8vmin 37vmin,
+      var(--ink) 37.1vmin 37.7vmin,
+      transparent 37.8vmin
+    );
+}
+
+.number {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 56vmin;
+  font-stretch: 75%;
+  font-weight: 900;
+  line-height: 1;
+}

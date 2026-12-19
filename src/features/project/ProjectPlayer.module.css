@@ -1,0 +1,94 @@
+.player {
+  display: grid;
+  gap: 1.25rem;
+  height: 100svh;
+  min-height: 36rem;
+  padding: 4rem var(--gutter) 1.75rem;
+  background: var(--ink);
+  color: var(--table);
+}
+
+.player[data-format='horizontal'] {
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.caption h1 {
+  font-size: var(--display-md);
+  font-stretch: 60%;
+  font-weight: 900;
+}
+
+.caption p {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reels stand next to their title instead of above it. */
+.player[data-format='vertical'] {
+  grid-template-areas: 'caption video' 'scrubber video';
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(2rem, 6vw, 6rem);
+
+}
+
+.player[data-format='vertical'] .video {
+  grid-area: video;
+  width: auto;
+  aspect-ratio: 9 / 16;
+}
+
+.player[data-format='vertical'] .caption {
+  grid-area: caption;
+  flex-direction: column;
+  align-items: start;
+  justify-content: end;
+}
+
+.player[data-format='vertical'] h1 {
+  font-size: var(--display-lg);
+}
+
+@media (max-aspect-ratio: 1) {
+  .player[data-format='horizontal'] {
+    grid-template-rows: auto auto auto;
+    align-content: center;
+  }
+
+  .player[data-format='horizontal'] .video {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .player[data-format='vertical'] {
+    grid-template-areas: 'video' 'scrubber' 'caption';
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 4rem;
+  }
+
+  .player[data-format='vertical'] .video {
+    width: 100%;
+    aspect-ratio: auto;
+  }
+
+  .player[data-format] h1 {
+    font-size: var(--display-md);
+  }
+}

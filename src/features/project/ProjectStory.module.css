@@ -1,0 +1,27 @@
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: var(--section) var(--gutter);
+}
+
+.summary {
+  font-size: var(--display-md);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.notes {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 48ch;
+}
+
+@media (max-width: 760px) {
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

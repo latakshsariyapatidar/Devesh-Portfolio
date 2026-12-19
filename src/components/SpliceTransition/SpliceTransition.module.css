@@ -1,0 +1,21 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-splice);
+  overflow: clip;
+  pointer-events: none;
+}
+
+.layer > div {
+  position: absolute;
+  inset: 0 -12vw;
+  clip-path: polygon(10vw 0, 100% 0, calc(100% - 10vw) 100%, 0 100%);
+}
+
+.mask {
+  background: var(--mask);
+}
+
+.ink {
+  background: var(--ink);
+}

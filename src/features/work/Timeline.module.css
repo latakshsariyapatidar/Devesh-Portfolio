@@ -1,0 +1,75 @@
+.timeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.timecode {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+}
+
+.clips {
+  display: flex;
+}
+
+.clips li {
+  flex: none;
+  min-width: 0;
+}
+
+.clip {
+  width: calc(100% + var(--slant) - 4px);
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  background: rgb(230 236 235 / 0.24);
+  color: var(--table);
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.clips li:last-child .clip {
+  width: 100%;
+}
+
+.clip span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clip:hover {
+  background: rgb(230 236 235 / 0.42);
+}
+
+.clip[aria-current] {
+  background: var(--table);
+  color: var(--ink);
+}
+
+.clip:focus-visible {
+  outline-offset: -4px;
+}
+
+.needle {
+  position: absolute;
+  inset: -0.7rem auto -0.7rem 0;
+  width: 3px;
+  background: var(--mask);
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .clip span {
+    visibility: hidden;
+  }
+}
